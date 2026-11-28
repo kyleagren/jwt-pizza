@@ -162,9 +162,12 @@ export function scenario_1() {
   sleep(3.1);
 
   // Verify pizza
+
+  vars['verifiedToken'] = jsonpath.query(response.json(), '$.jwt')[0];
+
   response = http.post(
     'https://pizza-factory.cs329.click/api/order/verify',
-    '{"jwt":"eyJpYXQiOjE3OTU4ODcwOTEsImV4cCI6MTc5NTk3MzQ5MSwiaXNzIjoiY3MzMjkuY2xpY2siLCJhbGciOiJSUzI1NiIsImtpZCI6Ik9TcF94VzhlM3kwNk1KS3ZIeW9sRFZMaXZXX2hnTWxhcFZSUVFQVndiY0UifQ.eyJ2ZW5kb3IiOnsiaWQiOiJrYWdyZW4xMSIsIm5hbWUiOiJLeWxlIEFncmVuIn0sImRpbmVyIjp7ImlkIjoyLCJuYW1lIjoicGl6emEgZGluZXIiLCJlbWFpbCI6ImRAand0LmNvbSJ9LCJvcmRlciI6eyJpdGVtcyI6W3sibWVudUlkIjoxLCJkZXNjcmlwdGlvbiI6IlZlZ2dpZSIsInByaWNlIjowLjAwMzh9XSwic3RvcmVJZCI6IjEiLCJmcmFuY2hpc2VJZCI6MSwiaWQiOjM0fX0.O5RXMe7FWA9zvGBIOj9r9_eLJ8Gm7YhfeZOZZeMjaNsbg2gM4x-DYCcpic9BSQaS-JSnP2QBwvi62O3-oz9dEfTZ1dbFmVJxofKroD2VDqmTfqENh7p6NmDe2lMU9c2PPhWXX1WKxhxpPVBOnmyoOj7dBhhe2bj5d19Znz54QP57IQKr1nosfAsibGVsw1TVMeucLtz7LrSWUYeD1GVnOR_Y7B-TMZvcYKpwEtlSQ1vKBOZIFYSmKt3s3BgjKjIaTiTKstYDLUjKo7866hayd9an5ddn7TxMCyUJKxf26W64DsxhGC0oRHk0EDWCvCs8Hr-N_hJOjNgGyXoofU4Iu8eppPk3bSkKUmcqFxWNHuata6GVA8kLihcCFZUfnJjfmXWZpuJ_DUN_orePW00P9cQPJZQRGpacDSUbRYnYMsb_YpNfaoYk7yoFKC0-EmvbcKeN5_2UrVJcqs3xg1zJsOpVcXL2vn3fuCQNsLRXdqGIWF2kMjpn9fyehhQye2vnMMcULPmWojIsLPlI7U-rqrDOj4HcvOuQTk5pxOYRLLekcWWCZV55ln7GxHU79fpSiPgpFzqprBw8w3Hxxuwzhtwd00gOLyYN0YGRAxQDn9XOPjayCibQwYJCOIBjK1gTswuM83g9Tzd89MvFRRm32WRawbm58b3SfHVYWCmny_w"}',
+    JSON.stringify({ jwt: vars['verifiedToken'] }),
     {
       headers: {
         accept: '*/*',
